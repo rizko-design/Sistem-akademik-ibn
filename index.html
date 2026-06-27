@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sistem Akademik Institut Bakti Nusantara</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <h1>IBN</h1>
+          <p>Institut Bakti Nusantara</p>
+        </div>
+        <nav class="nav">
+          <button class="nav-item active" data-section="dashboard">Dashboard</button>
+          <button class="nav-item" data-section="students">Mahasiswa</button>
+          <button class="nav-item" data-section="courses">Mata Kuliah</button>
+          <button class="nav-item" data-section="grades">Nilai</button>
+        </nav>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Sistem Akademik</p>
+            <h2>Dashboard Akademik</h2>
+          </div>
+          <div class="topbar-badge">Semester Genap 2025/2026</div>
+        </header>
+
+        <section id="dashboard" class="panel active-section">
+          <div class="stats-grid">
+            <article class="stat-card accent-blue">
+              <h3>Total Mahasiswa</h3>
+              <p id="studentCount">0</p>
+            </article>
+            <article class="stat-card accent-green">
+              <h3>Mata Kuliah Aktif</h3>
+              <p id="courseCount">0</p>
+            </article>
+            <article class="stat-card accent-gold">
+              <h3>Nilai Terinput</h3>
+              <p id="gradeCount">0</p>
+            </article>
+          </div>
+
+          <div class="card-grid">
+            <article class="card">
+              <h3>Ringkasan Harian</h3>
+              <ul id="activityList" class="activity-list"></ul>
+            </article>
+            <article class="card">
+              <h3>Program Studi</h3>
+              <ul class="simple-list">
+                <li>Teknik Informatika</li>
+                <li>Manajemen</li>
+                <li>Akuntansi</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <section id="students" class="panel">
+          <div class="section-header">
+            <h3>Data Mahasiswa</h3>
+            <input id="studentSearch" type="search" placeholder="Cari mahasiswa..." />
+          </div>
+
+          <form id="studentForm" class="form-card">
+            <h4>Tambah Mahasiswa</h4>
+            <div class="form-grid">
+              <input type="text" name="name" placeholder="Nama lengkap" required />
+              <input type="text" name="nim" placeholder="NIM" required />
+              <input type="text" name="program" placeholder="Program studi" required />
+              <input type="number" name="semester" placeholder="Semester" min="1" max="14" required />
+            </div>
+            <button type="submit">Simpan Mahasiswa</button>
+          </form>
+
+          <div class="card">
+            <table>
+              <thead>
+                <tr>
+                  <th>NIM</th>
+                  <th>Nama</th>
+                  <th>Program Studi</th>
+                  <th>Semester</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="studentTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="courses" class="panel">
+          <div class="section-header">
+            <h3>Daftar Mata Kuliah</h3>
+          </div>
+
+          <form id="courseForm" class="form-card">
+            <h4>Tambah Mata Kuliah</h4>
+            <div class="form-grid">
+              <input type="text" name="code" placeholder="Kode MK" required />
+              <input type="text" name="name" placeholder="Nama mata kuliah" required />
+              <input type="number" name="credits" placeholder="SKS" min="1" max="6" required />
+              <input type="text" name="lecturer" placeholder="Dosen pengampu" required />
+            </div>
+            <button type="submit">Simpan Mata Kuliah</button>
+          </form>
+
+          <div class="card">
+            <table>
+              <thead>
+                <tr>
+                  <th>Kode</th>
+                  <th>Nama MK</th>
+                  <th>SKS</th>
+                  <th>Dosen</th>
+                </tr>
+              </thead>
+              <tbody id="courseTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="grades" class="panel">
+          <div class="section-header">
+            <h3>Input Nilai</h3>
+          </div>
+
+          <form id="gradeForm" class="form-card">
+            <h4>Catat Nilai Mahasiswa</h4>
+            <div class="form-grid">
+              <select name="studentId" id="studentSelect" required></select>
+              <select name="courseId" id="courseSelect" required></select>
+              <input type="number" name="score" placeholder="Nilai" min="0" max="100" required />
+            </div>
+            <button type="submit">Simpan Nilai</button>
+          </form>
+
+          <div class="card">
+            <table>
+              <thead>
+                <tr>
+                  <th>Mahasiswa</th>
+                  <th>Mata Kuliah</th>
+                  <th>Nilai</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="gradeTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
